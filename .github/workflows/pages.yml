@@ -34,17 +34,26 @@ jobs:
 
       - name: Configure GitHub Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Build site (warnings are errors)
         env:
           # base URL for links and the sitemap, e.g. https://owner.github.io/repo/
           FAIRIFY_BASEURL: ${{ steps.pages.outputs.base_url }}
           FAIRIFY_BRANCH: ${{ github.event.repository.default_branch }}
-        run: make check
+        shell: bash  # with pipefail, so a failing build fails this step
+        run: make check 2>&1 | tee build.log
+
+      # Repeat the build's warnings and errors as annotations, so they show on
+      # the run's summary page (and in the API) without opening the full log.
+      - name: Report build problems
+        if: failure()
+        run: |
+          grep -E "WARNING|ERROR|[Ee]rror|[Ee]xception|Traceback" build.log \
+            | sed 's/\x1b\[[0-9;]*m//g' | head -n 40 | sed 's/^/::error::/' || true
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _build/html
 
@@ -58,4 +67,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
