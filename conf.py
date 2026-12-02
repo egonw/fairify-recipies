@@ -46,7 +46,7 @@ extensions = [
 root_doc = "index"
 source_suffix = {".md": "markdown"}
 exclude_patterns = [
-    "_build", "background", "README.md", "Thumbs.db", ".DS_Store", ".venv", "venv",
+    "_build", "background", "README.md", "CONTRIBUTING.md","Thumbs.db", ".DS_Store", ".venv", "venv",
     "node_modules", ".github",
 ]
 templates_path = ["_templates"]

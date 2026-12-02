@@ -24,6 +24,7 @@ from global_variables_fairplus import (
 logger = logging.getLogger(__name__)
 
 ORIGINAL_SITE = "https://faircookbook.elixir-europe.org/"
+FCB_ID_PREFIX = "https://w3id.org/faircookbook/"
 
 
 def _split_list(value):
@@ -110,6 +111,15 @@ class PanelFairplus(Directive):
                              f'target="_blank" rel="noopener">{label}</a>')
         return "".join(chips) or '<span class="fy-chip fy-chip-muted">none</span>'
 
+    @staticmethod
+    def _from_fair_cookbook(o):
+        return o["identifier_link"].startswith(FCB_ID_PREFIX)
+
+    def _origin_html(self, o):
+        if self._from_fair_cookbook(o):
+            return f'Originally published in the <a href="{ORIGINAL_SITE}">FAIR Cookbook</a>. '
+        return ""
+
     def _card_html(self, o, logo_uri):
         flames = "".join(
             f'<i class="fa-solid fa-fire{"" if n < o["difficulty_level"] else " fy-off"}"></i>'
@@ -141,8 +151,7 @@ class PanelFairplus(Directive):
     <div class="fy-field"><i class="fa-solid fa-signal"></i>
       <div><span>Maturity level &amp; indicator</span>{maturity} {self._indicators_html(o["maturity_indicator"])}</div></div>
     <div class="fy-recipe-card-footer">
-      Originally published in the <a href="{ORIGINAL_SITE}">FAIR Cookbook</a>; cite as
-      <a href="{link}">{ident}</a>
+      {self._origin_html(o)}Cite as <a href="{link}">{ident}</a>
     </div>
   </div>
 </div>
@@ -165,18 +174,19 @@ class PanelFairplus(Directive):
                          for a in o["intended_audience"]],
             "isPartOf": [{"@type": "CreativeWork", "@id": site_url, "url": site_url,
                           "name": "FAIRify Recipes"}],
-            "isBasedOn": {"@type": "CreativeWork", "@id": ORIGINAL_SITE, "url": ORIGINAL_SITE,
-                          "name": "The FAIR Cookbook"},
             "learningResourceType": CONTROLLED_VOCABULARY_RECIPE_TYPE[o["recipe_type"]],
             "identifier": {
                 "@type": "PropertyValue",
                 "name": o["identifier_text"],
                 "url": o["identifier_link"],
-                "sameAs": f"https://identifiers.org/fcb:{o['identifier_text']}",
             },
             "license": "https://creativecommons.org/licenses/by/4.0/",
             "timeRequired": f"PT{o['reading_time_minutes']}M",
         }
+        if self._from_fair_cookbook(o):
+            data["isBasedOn"] = {"@type": "CreativeWork", "@id": ORIGINAL_SITE,
+                                 "url": ORIGINAL_SITE, "name": "The FAIR Cookbook"}
+            data["identifier"]["sameAs"] = f"https://identifiers.org/fcb:{o['identifier_text']}"
         # escape '</' so the JSON cannot close the <script> element early
         payload = json.dumps(data).replace("</", "<\\/")
         return f'<script type="application/ld+json">{payload}</script>'
