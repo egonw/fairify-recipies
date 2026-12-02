@@ -4,6 +4,8 @@
 #   make serve     build, then serve it on http://localhost:$(PORT)/
 #   make check     strict build (warnings are errors), as in CI
 #   make linkcheck check external links
+#   make newRecipe start a new recipe from the template; TITLE=, CHAPTER=,
+#                  AUTHOR= and RECIPE= (file name) are asked for if not given
 #   make PDFs      make a PDF of every recipe in _build/pdf/ (e.g. for Zenodo);
 #                  RECIPE=<name> for one recipe, DOI=<doi> to print a reserved DOI
 #   make mappings  refresh the RDMkit / FAIRsharing mappings from upstream
@@ -22,10 +24,10 @@ HOST        ?= 127.0.0.1
 
 RDMKIT_MAPPING      = https://raw.githubusercontent.com/elixir-europe/faircookbook-rdmkit/main/faircookbook_rdmkit_mapping.yml
 
-.PHONY: html serve check linkcheck PDFs mappings clean help
+.PHONY: html serve check linkcheck newRecipe PDFs mappings clean help
 
 help:
-	@sed -n '3,11p' Makefile | sed 's/^# //'
+	@sed -n '3,12p' Makefile | sed 's/^# //'
 
 # Sphinx only copies _static/ when it writes pages, and then does not
 # overwrite changed files: start _static/ afresh and write all pages (-a)
@@ -43,6 +45,11 @@ check:
 
 linkcheck:
 	$(SPHINXBUILD) -b linkcheck $(SPHINXOPTS) . $(BUILDDIR)/linkcheck
+
+# e.g. make newRecipe TITLE="Registering metabolites in Wikidata" CHAPTER=findability AUTHOR=Egon
+newRecipe:
+	TITLE="$(TITLE)" CHAPTER="$(CHAPTER)" AUTHOR="$(AUTHOR)" RECIPE="$(RECIPE)" \
+	FAIRIFY_BASEURL="$(FAIRIFY_BASEURL)" $(PYTHON) scripts/new_recipe.py
 
 # e.g. make PDFs RECIPE=iupac-names DOI=10.5281/zenodo.1234567 VERSION=1.0
 PDFs: html

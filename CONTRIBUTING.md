@@ -6,11 +6,12 @@ an identifier or how to register a dataset. This guide covers how to add one.
 
 In short:
 
-1. Copy the template below into a new Markdown file under `content/recipes/`.
-2. Fill in the recipe overview, the text, the authors and the licence.
-3. Add the recipe to a chapter page so that it appears in the menu.
-4. Run `make check` and fix any warnings.
-5. Open a pull request.
+1. Run `make newRecipe`. It creates the recipe file from a template and adds
+   the recipe to the menu.
+2. Fill in the recipe overview, the text, the authors and the licence,
+   following the instructions in the file.
+3. Run `make check` and fix any warnings.
+4. Open a pull request.
 
 ## Before you start
 
@@ -27,85 +28,55 @@ the result.
 
 ## 1. Create the recipe file
 
-Recipes live in `content/recipes/`, grouped by chapter:
+Run:
 
-| Folder | Chapter | Use it for |
-|--------|---------|------------|
-| `findability/` | Findability | identifiers, metadata, registering data so it can be found |
-| `interoperability/` | Interoperability | linking and mapping identifiers, standards, vocabularies |
-| `infrastructure/` | Findability | chemistry-specific identifier tools |
-
-Name the file after the task, in lower case with hyphens, for example
-`content/recipes/findability/registering-metabolites-in-wikidata.md`.
-
-Copy this template into the file:
-
-`````markdown
-(fairify-registering-metabolites)=
-# Registering metabolites in Wikidata
-
-````{panels_fairplus}
-:identifier_text: registering-metabolites
-:identifier_link: https://example.org/replace-with-the-recipe-identifier
-:difficulty_level: 2
-:recipe_type: hands_on
-:reading_time_minutes: 15
-:intended_audience: data_curator, data_scientist
-:maturity_level: 1
-:maturity_indicator: 8
-:has_executable_code: nope
-:recipe_name: Registering metabolites in Wikidata
-````
-
-## Main Objectives
-
-The main purpose of this recipe is:
-
-> One or two sentences on what the reader will be able to do afterwards.
-
-## Requirements
-
-* Skill dependency:
-  * ...
-* Technical requirements:
-  * ...
-
-## Step 1: ...
-
-The body of the recipe. Cite sources like this {footcite}`Willighagen2021`.
-
-## Conclusion
-
-What the reader has done, and why it matters.
-
-### What to read next?
-
-* {ref}`fcb-identifier-mapping`
-
-## References
-
-```{footbibliography}
+```bash
+make newRecipe
 ```
 
-## Authors
+It asks for three things:
 
-````{authors_fairplus}
-Egon: Writing - Original Draft
-````
+- **The title** of the recipe, for example *Registering metabolites in
+  Wikidata*.
+- **The chapter**: `findability` (identifiers, metadata, registering data so
+  that it can be found) or `interoperability` (linking and mapping
+  identifiers, standards, vocabularies).
+- **Your author key**: your entry in the author list in
+  [_ext/global_variables_fairplus.py](_ext/global_variables_fairplus.py). If
+  your `git config user.name` matches a name in that list, this is filled in
+  for you. If you are not in the list yet, add yourself first (see
+  [Authors](#authors) below).
 
-## License
+You can also give the answers on the command line:
 
-````{license_fairplus}
-CC-BY-4.0
-````
-`````
+```bash
+make newRecipe TITLE="Registering metabolites in Wikidata" CHAPTER=findability AUTHOR=Egon
+```
 
-Here is what each part does.
+The file name is made from the title, for example
+`content/recipes/findability/registering-metabolites-in-wikidata.md`. Add
+`RECIPE=<name>` to choose a shorter one.
 
-**The label** on the first line, `(fairify-registering-metabolites)=`, lets
-other pages link to the recipe with `` {ref}`fairify-registering-metabolites` ``.
-It must be unique on the site. Start it with `fairify-`, so it can't clash
-with the `fcb-` labels of the recipes copied from the FAIR Cookbook.
+`make newRecipe` does three things:
+
+- It writes the recipe file, with every section a recipe needs and your name
+  under Authors. The file contains instructions in lines that start with `%`.
+  These are comments: they don't appear on the website. Follow them, then
+  delete them.
+- It adds the recipe to the chapter's table of contents, so it appears in
+  the menu.
+- It adds the recipe to the chapter's card on the home page.
+
+Run `make serve` and open the address the command prints to see the new
+recipe. It builds as it is, so you can preview your changes as you write.
+
+The rest of this section explains the parts of a recipe in more detail.
+
+**The label** above the title, for example
+`(fairify-registering-metabolites-in-wikidata)=`, lets other pages link to the
+recipe with `` {ref}`fairify-registering-metabolites-in-wikidata` ``. It must
+be unique on the site. `make newRecipe` starts it with `fairify-`, so it can't
+clash with the `fcb-` labels of the recipes copied from the FAIR Cookbook.
 
 **The title** (`# ...`) is the only level-1 heading in the file. It is what
 the menu shows.
@@ -144,7 +115,10 @@ use one that will last:
   DOI as the text and `https://doi.org/...` as the link.
 - Otherwise, until the recipe has a persistent identifier, use the address of
   the recipe page on the published site as the link, and the file name as the
-  text.
+  text. `make newRecipe` fills these in for you. It works out the site's
+  address from the repository's GitHub remote, or from `FAIRIFY_BASEURL` if
+  that is set. If it can't, it writes an `example.org` placeholder and tells
+  you so; replace it once the site is online.
 
 ### Writing the body
 
@@ -311,8 +285,10 @@ the block out of new recipes.
 
 ## 2. Add the recipe to a chapter
 
-A recipe only appears in the menu once it is listed on a chapter page. Add the
-file's path, without `.md`, to the `toctree` block in
+`make newRecipe` already does this. If you created the file another way, or
+want to move a recipe to another chapter, do it by hand. A recipe only
+appears in the menu once it is listed on a chapter page. Add the file's path,
+without `.md`, to the `toctree` block in
 [content/recipes/findability.md](content/recipes/findability.md) or
 [content/recipes/interoperability.md](content/recipes/interoperability.md).
 The path is relative to the chapter page:
@@ -339,7 +315,9 @@ Also add the recipe to the chapter's card on the home page
    introduction and a `toctree`. Copy one of the existing chapter pages.
 2. Add `content/recipes/reusability` to the `toctree` at the end of
    [index.md](index.md).
-3. Add a card for it to the grid on the home page.
+3. Add a card for it to the grid on the home page, with a `:link:` to the
+   chapter page and a list of `{doc}` links, like the existing cards.
+   `make newRecipe` then also offers the new chapter.
 
 ## 3. Check your recipe
 

@@ -41,6 +41,11 @@ Other targets:
 - `make html`: build only.
 - `make check`: strict build in which warnings are errors, as in CI.
 - `make linkcheck`: check external links.
+- `make newRecipe`: start a new recipe from
+  [scripts/templates/recipe.md](scripts/templates/recipe.md) and add it to
+  the menu. It asks for the title, chapter and author, or takes `TITLE=`,
+  `CHAPTER=`, `AUTHOR=` and `RECIPE=` (file name). See
+  [CONTRIBUTING.md](CONTRIBUTING.md#1-create-the-recipe-file).
 - `make PDFs`: make a PDF of each recipe in `_build/pdf/`, for example to
   deposit in Zenodo for a DOI. `RECIPE=<file name>` makes one recipe, and
   `DOI=`, `VERSION=` and `FAIRIFY_BASEURL=` are printed in its title block.
@@ -85,15 +90,13 @@ _ext/                   recipe directives, ported from the FAIR Cookbook
 _static/css/fairify.css TDCC-LSH branding (navy #183d76, purple #50267d, yellow #fedb00)
 _static/images/logo/    TDCC-LSH logo, favicon, partner logos
 _bibliography/          BibTeX references (from the FAIR Cookbook)
+scripts/new_recipe.py   make newRecipe: new recipe from scripts/templates/recipe.md
 scripts/recipe_pdf.py   make PDFs: recipe page -> print HTML -> PDF (headless Chromium)
 scripts/pdf/            print stylesheet for the PDFs
 ```
 
-To add a recipe, put a Markdown file under `content/recipes/` and add it to the
-`toctree` of a chapter page. Start the recipe with a `panels_fairplus`
-overview block, as the existing recipes do. Authors listed in an
-`authors_fairplus` block must be in `CONTROLLED_AUTHOR_LIST`, in
-`_ext/global_variables_fairplus.py`.
+To add a recipe, run `make newRecipe`. [CONTRIBUTING.md](CONTRIBUTING.md)
+describes the whole process, from the first draft to getting a DOI.
 
 ## Changes from the FAIR Cookbook
 
