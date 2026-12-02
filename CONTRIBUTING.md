@@ -1,0 +1,374 @@
+# Contributing a recipe
+
+Thank you for writing a recipe for FAIRify Recipes. A recipe is one Markdown
+page. It explains a single task for making data FAIR, for example how to mint
+an identifier or how to register a dataset. This guide covers how to add one.
+
+In short:
+
+1. Copy the template below into a new Markdown file under `content/recipes/`.
+2. Fill in the recipe overview, the text, the authors and the licence.
+3. Add the recipe to a chapter page so that it appears in the menu.
+4. Run `make check` and fix any warnings.
+5. Open a pull request.
+
+## Before you start
+
+You need git, `make` and the Sphinx packages listed in the
+[README](README.md#build-and-preview-locally). Then check that the site
+builds:
+
+```bash
+make serve
+```
+
+Open <http://127.0.0.1:8000/>. Run `make serve` again after each change to see
+the result.
+
+## 1. Create the recipe file
+
+Recipes live in `content/recipes/`, grouped by chapter:
+
+| Folder | Chapter | Use it for |
+|--------|---------|------------|
+| `findability/` | Findability | identifiers, metadata, registering data so it can be found |
+| `interoperability/` | Interoperability | linking and mapping identifiers, standards, vocabularies |
+| `infrastructure/` | Findability | chemistry-specific identifier tools |
+
+Name the file after the task, in lower case with hyphens, for example
+`content/recipes/findability/registering-metabolites-in-wikidata.md`.
+
+Copy this template into the file:
+
+`````markdown
+(fairify-registering-metabolites)=
+# Registering metabolites in Wikidata
+
+````{panels_fairplus}
+:identifier_text: registering-metabolites
+:identifier_link: https://example.org/replace-with-the-recipe-identifier
+:difficulty_level: 2
+:recipe_type: hands_on
+:reading_time_minutes: 15
+:intended_audience: data_curator, data_scientist
+:maturity_level: 1
+:maturity_indicator: 8
+:has_executable_code: nope
+:recipe_name: Registering metabolites in Wikidata
+````
+
+## Main Objectives
+
+The main purpose of this recipe is:
+
+> One or two sentences on what the reader will be able to do afterwards.
+
+## Requirements
+
+* Skill dependency:
+  * ...
+* Technical requirements:
+  * ...
+
+## Step 1: ...
+
+The body of the recipe. Cite sources like this {footcite}`Willighagen2021`.
+
+## Conclusion
+
+What the reader has done, and why it matters.
+
+### What to read next?
+
+* {ref}`fcb-identifier-mapping`
+
+## References
+
+```{footbibliography}
+```
+
+## Authors
+
+````{authors_fairplus}
+Egon: Writing - Original Draft
+````
+
+## License
+
+````{license_fairplus}
+CC-BY-4.0
+````
+`````
+
+Here is what each part does.
+
+**The label** on the first line, `(fairify-registering-metabolites)=`, lets
+other pages link to the recipe with `` {ref}`fairify-registering-metabolites` ``.
+It must be unique on the site. Start it with `fairify-`, so it can't clash
+with the `fcb-` labels of the recipes copied from the FAIR Cookbook.
+
+**The title** (`# ...`) is the only level-1 heading in the file. It is what
+the menu shows.
+
+### The recipe overview
+
+The `panels_fairplus` block draws the "Recipe overview" card at the top of the
+page and adds machine-readable (Bioschemas) metadata. Every option is
+required. If a value is not in the allowed list, the build stops with an error
+that names the option.
+
+| Option | Allowed values |
+|--------|----------------|
+| `identifier_text` | the recipe's identifier as shown to readers (see below) |
+| `identifier_link` | a link that starts with `http://` or `https://` (see below) |
+| `difficulty_level` | `1` (very easy) to `5` (very hard) |
+| `recipe_type` | `background_information`, `inventory`, `survey_review`, `guidance`, `technical_guidance`, `hands_on`, `applied_example`, `perspective` |
+| `reading_time_minutes` | a whole number above 0 |
+| `intended_audience` | one or more, separated by commas: `funder`, `procurement_officer`, `principal_investigator`, `data_curator`, `data_engineer`, `data_manager`, `data_scientist`, `chemoinformatician`, `bioinformatician`, `software_engineer`, `software_developer`, `system_administrator`, `terminology_manager`, `ontologist`, `data_producer`, `data_consumer`, `trainer`, `everyone`, `data_steward` |
+| `maturity_level` | `0` (not applicable) to `5` |
+| `maturity_indicator` | one or more numbers separated by commas, each standing for a [FAIR Data Maturity](https://w3id.org/Data-Maturity/) indicator; `0` means not applicable. The numbers are listed in `CONTROLLED_VOCABULARY_MATURITY_INDICATOR` in [_ext/global_variables_fairplus.py](_ext/global_variables_fairplus.py). For example, `8` is DSM-1-H4. |
+| `has_executable_code` | `yeah` or `nope` |
+| `recipe_name` | the recipe title, without a colon (`:`) |
+
+The allowed values are defined in
+[_ext/global_variables_fairplus.py](_ext/global_variables_fairplus.py).
+
+**The identifier.** Readers are asked to cite a recipe by its identifier, so
+use one that will last:
+
+- If the recipe is also published in the FAIR Cookbook, use its FCB number,
+  for example `:identifier_text: FCB080` and
+  `:identifier_link: https://w3id.org/faircookbook/FCB080`. The card then says
+  the recipe was first published in the FAIR Cookbook.
+- If the recipe has a DOI, for example after you deposit it in Zenodo, use the
+  DOI as the text and `https://doi.org/...` as the link.
+- Otherwise, until the recipe has a persistent identifier, use the address of
+  the recipe page on the published site as the link, and the file name as the
+  text.
+
+### Writing the body
+
+Recipes are written in [MyST Markdown](https://myst-parser.readthedocs.io/),
+which is Markdown plus some extra blocks. Hands-on recipes usually have a
+section per step. Background recipes usually have a section per topic.
+Whichever you write, end with **Conclusion**, **References**, **Authors** and
+**License**, in that order.
+
+Useful blocks:
+
+**Code**: name the language so it is highlighted:
+
+````markdown
+```python
+print("hello")
+```
+````
+
+**Notes and warnings**:
+
+````markdown
+```{note}
+Something the reader should not miss.
+```
+````
+
+**Tabs**, for example for a table of inputs and outputs next to the
+requirements:
+
+`````markdown
+````{tab-set}
+```{tab-item} Inputs and outputs
+| Task | Input | Output |
+|------|-------|--------|
+| ...  | ...   | ...    |
+```
+```{tab-item} Requirements
+* Groovy
+```
+````
+`````
+
+**Figures**: put image files in an `images/` folder next to the recipe:
+
+````markdown
+```{figure} images/my-screenshot.png
+---
+width: 700px
+name: my-screenshot
+alt: A short description of the image for screen readers
+---
+The caption shown under the image.
+```
+````
+
+**Diagrams**: Mermaid diagrams are drawn in the reader's browser. Write
+`&gt;` for `>` inside the diagram (see `identifier-mapping.md` for a full
+example):
+
+````markdown
+```{raw} html
+<figure class="fy-mermaid">
+<pre class="mermaid">
+graph LR
+  A[Dataset] --&gt; B[Wikidata]
+</pre>
+<figcaption>The caption.</figcaption>
+</figure>
+```
+````
+
+**Links**:
+
+- To another recipe on this site, use its label:
+  `` {ref}`fcb-identifier-mapping` ``, or `[link text](fcb-identifier-mapping)`.
+- To a FAIR Cookbook recipe that is not on this site, use its permanent
+  address, for example `https://w3id.org/faircookbook/FCB017`.
+
+### References
+
+References are kept in BibTeX format in
+[_bibliography/bibliography-faircookbook.bib](_bibliography/bibliography-faircookbook.bib).
+
+1. Search the file for the DOI first, because the reference may already be
+   there.
+2. If it is not, add an entry at the end of the file with a key that is not
+   used yet, such as `Smith2024Metabolites`. You can get BibTeX for most DOIs
+   with:
+
+   ```bash
+   curl -sL -H "Accept: application/x-bibtex" https://doi.org/10.xxxx/yyyy
+   ```
+
+   Then replace the generated key with your own.
+3. Cite it in the text with `` {footcite}`Smith2024Metabolites` ``.
+
+The `footbibliography` block under **References** lists everything the recipe
+cites, numbered in order of use.
+
+### Authors
+
+The `authors_fairplus` block lists the authors as `Key: contribution`, one per
+line. Several contributions can be separated by commas:
+
+`````markdown
+````{authors_fairplus}
+Egon: Writing - Original Draft, Conceptualization
+Philippe: Writing - Review & Editing
+````
+`````
+
+For contributions, use the [CRediT](https://credit.niso.org/) roles, for
+example *Conceptualization*, *Writing - Original Draft* or *Writing - Review &
+Editing*.
+
+Each key must appear in `CONTROLLED_AUTHOR_LIST` in
+[_ext/global_variables_fairplus.py](_ext/global_variables_fairplus.py). If you
+are not in that list yet, add yourself in alphabetical order:
+
+```python
+"Jane" : { "github_handle" : "janedoe", "name" : "Jane Doe", "orcid" : "0000-0000-0000-0000", "affiliation" : "Leiden University", "type_of_affiliation" : "academia", "elixir_node" : "NL" },
+```
+
+- `github_handle` shows your GitHub avatar. `orcid` adds an ORCID link. Leave
+  either one empty (`""`) if you don't have it.
+- `type_of_affiliation` must be `academia`, `efpia` (pharmaceutical industry)
+  or `sme` (small or medium enterprise).
+- `elixir_node` adds an ELIXIR node logo, for example `NL`. Leave it empty if
+  it doesn't apply.
+- Use a key that is not taken yet. If your first name is taken, use your full
+  name, for example `JaneDoe`.
+
+### Licence
+
+Use `CC-BY-4.0` unless there is a reason not to. The other option is
+`CC0-1.0`.
+
+### RDMkit and FAIRsharing panels (optional)
+
+FAIR Cookbook recipes can end with cards that link to related
+[RDMkit](https://rdmkit.elixir-europe.org/) pages and
+[FAIRsharing](https://fairsharing.org/) records:
+
+``````markdown
+`````{grid} 1 1 3 3
+:gutter: 2
+
+````{grid-item}
+```{rdmkit_panel}
+```
+````
+
+````{grid-item}
+```{fairsharing_panel}
+```
+````
+`````
+``````
+
+These cards are looked up by FAIR Cookbook number, in the two mapping files in
+[_static/](_static/). A recipe without an FCB number gets no cards, so leave
+the block out of new recipes.
+
+## 2. Add the recipe to a chapter
+
+A recipe only appears in the menu once it is listed on a chapter page. Add the
+file's path, without `.md`, to the `toctree` block in
+[content/recipes/findability.md](content/recipes/findability.md) or
+[content/recipes/interoperability.md](content/recipes/interoperability.md).
+The path is relative to the chapter page:
+
+````markdown
+```{toctree}
+:maxdepth: 1
+
+findability/identifiers
+findability/registering-metabolites-in-wikidata
+```
+````
+
+Also add the recipe to the chapter's card on the home page
+([index.md](index.md)):
+
+```markdown
+- {doc}`content/recipes/findability/registering-metabolites-in-wikidata`
+```
+
+**For a new chapter**, for example *Reusability*:
+
+1. Create `content/recipes/reusability.md` with a title, a short
+   introduction and a `toctree`. Copy one of the existing chapter pages.
+2. Add `content/recipes/reusability` to the `toctree` at the end of
+   [index.md](index.md).
+3. Add a card for it to the grid on the home page.
+
+## 3. Check your recipe
+
+```bash
+make check
+```
+
+This build treats warnings as errors, the same as the build that runs on
+GitHub, which won't publish the site while there are warnings. Common
+warnings:
+
+| Message | Cause |
+|---------|-------|
+| `panels_fairplus: ...` | an overview option is missing or not in the allowed list |
+| `The author '...' is not registered in the CONTROLLED_AUTHOR_LIST` | add the author to `_ext/global_variables_fairplus.py` |
+| `could not find bibtex key "..."` | the citation key is misspelled, or not in the `.bib` file |
+| `document isn't included in any toctree` | add the recipe to a chapter page |
+| `cross-reference target not found` | the label or `#anchor` in a link doesn't exist |
+| `duplicate label` | the label at the top of the recipe is already in use |
+
+Then run `make serve` and read the page in the browser. Check the overview
+card, the figures, the references and the authors table.
+
+## 4. Open a pull request
+
+1. Create a branch: `git switch -c recipe/registering-metabolites`.
+2. Commit the recipe and any images, plus your changes to the chapter page,
+   `index.md`, the `.bib` file and the author list.
+3. Push the branch and open a pull request on GitHub.
+
+The GitHub workflow builds the site for every pull request. Once the pull
+request is merged into `main`, the recipe is published automatically.
