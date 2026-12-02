@@ -479,10 +479,8 @@ But we can not conclude this section on persistent identifiers without stressing
 
 
 ## References
-`````{dropdown} **References**
 ```{footbibliography}
 ```
-`````
 
 
 ## Authors

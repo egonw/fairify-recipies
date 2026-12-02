@@ -104,10 +104,8 @@ with BridgeDb and its metabolite ID mapping databases to get additional identifi
  
 ## References
 
-````{dropdown} **References**
 ```{footbibliography}
 ```
-````
 
 ## Authors
 

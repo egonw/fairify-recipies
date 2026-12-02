@@ -164,10 +164,8 @@ are not yet in Wikidata.
 This is the topic of a future recipe.
 
 ## References
-````{dropdown} **Reference**
 ```{footbibliography}
 ```
-````
 ---
 
 ### What to read next?

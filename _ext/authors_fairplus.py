@@ -65,7 +65,8 @@ class AuthorsFairplus(Directive):
         return 
 
     def _create_content(self):
-        content = [f"````{{dropdown}} **Authors**"]
+        # a plain table (not in a dropdown), as on the FAIR Cookbook site
+        content = []
 
         content.extend([
             '| Name | ORCID | Affiliation | Type | ELIXIR Node | Contribution |',
@@ -126,10 +127,6 @@ class AuthorsFairplus(Directive):
                 f'| {github_and_name_block} | {orcid_block} | {affiliation} | {type_block} | {elixir_block} | {contribution_block} |',
 
             ])
-
-        content.extend([
-            "````"
-        ])
 
         return content
 

@@ -344,10 +344,8 @@ As a minimum, you should aim to link your dataset's persistant data identifiers 
 
 
 ## References
-````{dropdown} **References**
 ```{footbibliography}
 ```
-````
 
 <!-- ```{bibliography}
 :filter: docname in docnames

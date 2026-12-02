@@ -53,10 +53,8 @@ class LicenseFairplus(Directive):
         return 
 
     def _create_content(self):
-        content = [f"````{{dropdown}} **License**",
-                   CONTROLLED_LICENSE_LIST[self.license],
-                   "````"
-                   ]
+        # shown inline (not in a dropdown), as on the FAIR Cookbook site
+        content = [CONTROLLED_LICENSE_LIST[self.license]]
 
         # content = [CONTROLLED_LICENSE_LIST[self.license]]
         return content

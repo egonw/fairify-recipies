@@ -136,10 +136,8 @@ original IUPAC names.
 
 ## References
 
-````{dropdown} **References**
 ```{footbibliography}
 ```
-````
 
 ## Authors
 
