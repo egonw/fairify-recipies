@@ -1,0 +1,8 @@
+_build/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+# local copy of the upstream FAIR Cookbook, used as source material
+background/

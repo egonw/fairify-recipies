@@ -1,0 +1,252 @@
+/* FAIRify Recipes - TDCC-LSH branding on top of sphinx-book-theme.
+ *
+ * Brand colours (from tdcc.nl and the TDCC-LSH logo):
+ *   navy   #183d76  (primary, links)       navy-dark #112b53 (hover)
+ *   purple #50267d  (LSH)                  yellow    #fedb00 (accent)
+ *   cream  #f9f5f2  (background tint)
+ */
+
+:root {
+  --fy-navy: #183d76;
+  --fy-navy-dark: #112b53;
+  --fy-purple: #50267d;
+  --fy-yellow: #fedb00;
+  --fy-cream: #f9f5f2;
+  --fy-ink: #1d2433;
+}
+
+html[data-theme="light"] {
+  --pst-color-primary: var(--fy-navy);
+  --pst-color-secondary: var(--fy-purple);
+  --pst-color-accent: var(--fy-purple);
+  --pst-color-link: var(--fy-navy);
+  --pst-color-link-hover: var(--fy-purple);
+  --pst-color-target: #fff4b3;
+  --fy-card-bg: #ffffff;
+  --fy-card-tint: var(--fy-cream);
+  --fy-muted: #5b6478;
+  --fy-border: #e4ddd5;
+}
+
+html[data-theme="dark"] {
+  --pst-color-primary: #8fb3ec;
+  --pst-color-secondary: #c3a5e6;
+  --pst-color-accent: #c3a5e6;
+  --pst-color-link: #8fb3ec;
+  --pst-color-link-hover: #c3a5e6;
+  --fy-card-bg: #1b2130;
+  --fy-card-tint: #222a3b;
+  --fy-muted: #a5adbf;
+  --fy-border: #33405a;
+}
+
+/* -- header / sidebar ------------------------------------------------------ */
+
+.bd-header-announcement { background: var(--fy-navy); }
+
+.navbar-brand img.logo__image { max-height: 7rem; }
+
+.bd-sidebar-primary .navbar-brand { padding-bottom: 0.5rem; }
+
+.bd-sidebar-primary .bd-links__title,
+.bd-sidebar-primary p.caption {
+  color: var(--fy-purple);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+html[data-theme="dark"] .bd-sidebar-primary p.caption { color: #c3a5e6; }
+
+/* yellow underline accent for top-level headings */
+.bd-article h1 {
+  color: var(--pst-color-primary);
+  padding-bottom: 0.3em;
+  border-bottom: 4px solid var(--fy-yellow);
+  display: inline-block;
+}
+.bd-article h2 { color: var(--pst-color-primary); }
+
+/* -- home page hero -------------------------------------------------------- */
+
+.fy-hero {
+  background: linear-gradient(120deg, var(--fy-navy) 0%, var(--fy-navy-dark) 55%, var(--fy-purple) 100%);
+  color: #fff;
+  border-radius: 12px;
+  padding: 2rem 2.25rem;
+  margin: 0.5rem 0 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.fy-hero::after {          /* yellow accent bar, as on tdcc.nl */
+  content: "";
+  position: absolute;
+  left: 2.25rem;
+  bottom: 0;
+  width: 5rem;
+  height: 6px;
+  background: var(--fy-yellow);
+}
+.fy-hero p { margin: 0.25rem 0; max-width: 42rem; }
+.fy-hero .fy-hero-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  color: var(--fy-yellow);
+  font-weight: 600;
+}
+.fy-hero .fy-hero-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+}
+
+/* -- recipe overview card -------------------------------------------------- */
+
+.fy-recipe-card {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--fy-border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1rem 0 2rem;
+  background: var(--fy-card-bg);
+  box-shadow: 0 2px 8px rgba(17, 43, 83, 0.08);
+}
+
+.fy-recipe-card-stats {
+  flex: 0 0 15rem;
+  background: var(--fy-navy);
+  color: #fff;
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 6px solid var(--fy-yellow);
+}
+.fy-recipe-card-label {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+.fy-stat, .fy-field {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  margin-bottom: 0.9rem;
+}
+.fy-stat > i, .fy-field > i {
+  width: 1.6rem;
+  font-size: 1.3rem;
+  text-align: center;
+  padding-top: 0.2rem;
+}
+.fy-stat span:first-child, .fy-field span:first-child {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+}
+.fy-flames { display: inline-flex; gap: 2px; color: var(--fy-yellow); }
+.fy-flames .fy-off { color: rgba(255, 255, 255, 0.3); }
+
+.fy-recipe-card-body {
+  flex: 1 1 22rem;
+  padding: 1.25rem 1.5rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.fy-recipe-card-body .fy-field > i { color: var(--pst-color-primary); }
+.fy-recipe-card-body .fy-field span:first-child { color: var(--fy-muted); opacity: 1; }
+.fy-recipe-card-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--pst-color-primary);
+  margin-bottom: 1rem;
+}
+.fy-recipe-card-title > div { flex: 1; }
+.fy-recipe-card-title img { height: 3.2rem; width: auto; }
+
+.fy-chip {
+  display: inline-block;
+  margin: 0.25rem 0.3rem 0 0;
+  padding: 0.05rem 0.55rem;
+  border-radius: 4px;
+  background: var(--fy-purple);
+  color: #fff !important;
+  font-size: 0.8rem;
+  text-decoration: none !important;
+}
+.fy-chip:hover { background: var(--fy-navy-dark); }
+.fy-chip-muted { background: var(--fy-border); color: var(--fy-muted) !important; }
+
+.fy-recipe-card-footer {
+  margin: 0.5rem -1.5rem 0;
+  padding: 0.6rem 1.5rem;
+  background: var(--fy-card-tint);
+  font-size: 0.85rem;
+  color: var(--fy-muted);
+}
+
+/* -- RDMkit / FAIRsharing / FAIRtoolkit side cards ------------------------- */
+
+.fy-side-card,
+.sd-card {
+  border: 1px solid var(--fy-border) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  height: 100%;
+  background: var(--fy-card-bg);
+}
+.fy-side-card-header,
+.sd-card-header.fy-side-card-header {
+  background: var(--fy-cream);
+  border-bottom: 3px solid var(--fy-yellow);
+  text-align: center;
+  padding: 0.6rem;
+}
+html[data-theme="dark"] .fy-side-card-header,
+html[data-theme="dark"] .sd-card-header.fy-side-card-header { background: #f3efe9; }
+.fy-side-card-body { padding: 0.8rem 1rem; font-size: 0.9rem; }
+.fy-side-card-body ul { padding-left: 1.1rem; margin-bottom: 0; }
+.fy-side-card-body p { margin-bottom: 0.4rem; }
+
+/* home page chapter cards */
+.sd-card-title { color: var(--pst-color-primary); }
+.sd-card.sd-card-hover:hover { border-color: var(--fy-purple) !important; }
+
+/* -- sphinx-design accents ------------------------------------------------- */
+
+.sd-tab-set > input:checked + label {
+  border-color: var(--fy-purple);
+  color: var(--fy-purple);
+}
+html[data-theme="dark"] .sd-tab-set > input:checked + label { color: #c3a5e6; border-color: #c3a5e6; }
+
+details.sd-dropdown summary.sd-summary-title { font-weight: 600; }
+
+/* -- authors table (authors_fairplus) -------------------------------------- */
+
+.avatar-style { width: 40px; height: 40px; border-radius: 50%; margin-right: 0.4rem; }
+.elixir-style { height: 36px; }
+.firstCol a, .firstCol { display: flex; align-items: center; gap: 0.3rem; }
+.text--orange { color: #e07b00; }
+.text--purple-light { color: var(--fy-purple); }
+
+/* -- mermaid figures ------------------------------------------------------- */
+
+figure.fy-mermaid { margin: 1rem 0; text-align: center; }
+figure.fy-mermaid pre.mermaid {
+  background: #fff;
+  border: 1px solid var(--fy-border);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+figure.fy-mermaid pre.mermaid svg { max-width: 100% !important; height: auto; }
+figure.fy-mermaid figcaption { font-style: italic; color: var(--fy-muted); margin-top: 0.4rem; }
+
+/* -- footer ---------------------------------------------------------------- */
+
+.bd-footer-content { border-top: 4px solid var(--fy-yellow); }
