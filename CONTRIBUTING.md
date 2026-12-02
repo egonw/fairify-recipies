@@ -372,3 +372,66 @@ card, the figures, the references and the authors table.
 
 The GitHub workflow builds the site for every pull request. Once the pull
 request is merged into `main`, the recipe is published automatically.
+
+## 5. Get a DOI from Zenodo (optional)
+
+A DOI gives the recipe a permanent identifier that readers can cite. To get
+one, deposit a PDF of the recipe in [Zenodo](https://zenodo.org/).
+`make PDFs` makes the PDF. It has a title block with the authors, their ORCIDs
+and affiliations, the licence, the version and the date. It needs Chromium
+(Debian package `chromium`).
+
+1. Make a first PDF to check how the recipe looks on paper:
+
+   ```bash
+   make PDFs RECIPE=registering-metabolites-in-wikidata
+   ```
+
+   The PDF is written to `_build/pdf/registering-metabolites-in-wikidata.pdf`.
+   Running `make PDFs` without `RECIPE` makes a PDF of every recipe.
+
+2. In Zenodo, start a **New upload**. Under *Digital Object Identifier*, say
+   that you don't have a DOI yet and click **Get a DOI now!**. Zenodo reserves
+   a DOI, such as `10.5281/zenodo.1234567`. It only becomes active when you
+   publish the upload.
+
+3. Make the final PDF with the reserved DOI and a version number. Set
+   `FAIRIFY_BASEURL` as well, so that the PDF links to the online recipe and
+   to the other recipes it mentions:
+
+   ```bash
+   make PDFs RECIPE=registering-metabolites-in-wikidata \
+       DOI=10.5281/zenodo.1234567 VERSION=1.0 \
+       FAIRIFY_BASEURL=https://<owner>.github.io/<repo>/
+   ```
+
+4. Upload that PDF to Zenodo and fill in the form:
+   - **Resource type:** for example *Lesson*.
+   - **Title:** the recipe title.
+   - **Creators:** the authors from the recipe, with their ORCIDs and
+     affiliations, as on the first page of the PDF.
+   - **Licence:** Creative Commons Attribution 4.0 International, or CC0 if
+     the recipe uses `CC0-1.0`.
+   - **Version:** the same `VERSION` you used in step 3.
+   - **Related works:** the online recipe page (*is variant form of*). For a
+     recipe that came from the FAIR Cookbook, also add its
+     `https://w3id.org/faircookbook/FCB...` address (*is derived from*).
+   - It helps to add the recipe to the FAIRify community in Zenodo, if the
+     project has one.
+
+   Then publish.
+
+5. Put the DOI in the recipe's `panels_fairplus` block, so that the website
+   tells readers to cite it:
+
+   ```text
+   :identifier_text: 10.5281/zenodo.1234567
+   :identifier_link: https://doi.org/10.5281/zenodo.1234567
+   ```
+
+   Commit this change in a pull request.
+
+When the recipe changes later, make a new PDF with a higher `VERSION`. Upload
+it to Zenodo as a **new version** of the same record, so that every version
+gets its own DOI and the record's concept DOI always points to the latest
+one.

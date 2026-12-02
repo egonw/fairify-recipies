@@ -1,0 +1,136 @@
+/* Print layout for recipe PDFs (scripts/recipe_pdf.py).
+ * Loaded after the site's own stylesheets, including _static/css/fairify.css. */
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-left {
+    /* the recipe title is set per recipe by recipe_pdf.py */
+    font: 8pt sans-serif;
+    color: #5b6478;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font: 8pt sans-serif;
+    color: #5b6478;
+  }
+}
+
+html, body.fy-print {
+  background: #fff !important;
+  font-size: 10pt;
+}
+body.fy-print {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body.fy-print .bd-main,
+body.fy-print .bd-content,
+body.fy-print .bd-article-container {
+  display: block;
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+body.fy-print article.bd-article { padding: 0 !important; }
+
+/* -- header and title block ------------------------------------------------ */
+
+.fy-print-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e4ddd5;
+}
+.fy-print-header img { height: 2.6rem; width: auto; }
+.fy-print-site { font-weight: 700; color: var(--fy-navy); font-size: 1.05rem; }
+.fy-muted { color: #5b6478; font-size: 0.9em; }
+
+/* sphinx-book-theme hides the first h1 when printing; we want the title */
+body.fy-print .bd-main .bd-content .bd-article h1:first-of-type,
+body.fy-print h1 {
+  display: block !important;
+  font-size: 1.9rem;
+  margin: 0 0 0.4rem;
+  color: var(--fy-navy) !important;
+}
+body.fy-print .bd-main .bd-content h2,
+body.fy-print .bd-main .bd-content h3 { color: var(--fy-navy) !important; }
+
+table.fy-print-meta {
+  width: 100%;
+  margin: 0.8rem 0 1.4rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  break-inside: avoid;
+}
+table.fy-print-meta th {
+  width: 7.5rem;
+  text-align: left;
+  vertical-align: top;
+  color: var(--fy-navy);
+  padding: 0.25rem 0.6rem 0.25rem 0;
+  background: none !important;
+  border: none !important;
+}
+table.fy-print-meta td {
+  padding: 0.25rem 0;
+  border: none !important;
+  background: none !important;
+}
+table.fy-print-meta tr { background: none !important; border: none !important; }
+ul.fy-authors { margin: 0; padding-left: 1rem; }
+ul.fy-authors li { margin-bottom: 0.2rem; }
+.fy-roles { color: #5b6478; font-size: 0.9em; }
+
+/* -- content --------------------------------------------------------------- */
+
+body.fy-print h2, body.fy-print h3, body.fy-print h4 { break-after: avoid; }
+body.fy-print figure, body.fy-print img, body.fy-print table,
+body.fy-print .fy-recipe-card, body.fy-print .fy-side-card,
+body.fy-print .admonition, body.fy-print div.highlight { break-inside: avoid; }
+
+body.fy-print pre:not(.mermaid) {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.82rem;
+}
+/* tables: no scroll containers on paper */
+body.fy-print .pst-scrollable-table-container,
+body.fy-print .table-wrapper { overflow: visible !important; }
+body.fy-print a { text-decoration: underline; }
+body.fy-print img { max-width: 100%; }
+
+/* the recipe card: keep the two columns side by side on paper */
+body.fy-print .fy-recipe-card { flex-wrap: nowrap; box-shadow: none; }
+body.fy-print .fy-recipe-card-stats { flex: 0 0 13rem; }
+
+/* dropdowns are opened by the script; hide the toggle chevron */
+body.fy-print details.sd-dropdown > summary .sd-summary-state-marker,
+body.fy-print details.sd-dropdown > summary svg { display: none; }
+
+/* tabs: show every tab's content, each under its label */
+body.fy-print .sd-tab-set { display: block !important; }
+body.fy-print .sd-tab-set > .sd-tab-content {
+  display: block !important;
+  border: 1px solid #e4ddd5;
+  margin-bottom: 0.8rem;
+  padding: 0.6rem;
+}
+body.fy-print .fy-print-tab-label {
+  font-weight: 700;
+  color: var(--fy-purple);
+  margin: 0.6rem 0 0.3rem;
+}
+
+/* RDMkit / FAIRsharing / FAIRtoolkit cards: side by side, natural height */
+body.fy-print .fy-print-grid .sd-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; }
+body.fy-print .fy-print-grid .sd-col { flex: 1 1 30%; max-width: none; padding: 0; }
+body.fy-print .fy-print-grid .sd-col:empty { display: none; }
+body.fy-print .fy-side-card, body.fy-print .sd-card { height: auto; }
+
+/* Mermaid diagrams: fit the page width */
+body.fy-print figure.fy-mermaid pre.mermaid { border: none; padding: 0; }

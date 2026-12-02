@@ -41,11 +41,17 @@ Other targets:
 - `make html`: build only.
 - `make check`: strict build in which warnings are errors, as in CI.
 - `make linkcheck`: check external links.
+- `make PDFs`: make a PDF of each recipe in `_build/pdf/`, for example to
+  deposit in Zenodo for a DOI. `RECIPE=<file name>` makes one recipe, and
+  `DOI=`, `VERSION=` and `FAIRIFY_BASEURL=` are printed in its title block.
+  This target also needs `sudo apt install chromium python3-bs4 python3-lxml`. See
+  [CONTRIBUTING.md](CONTRIBUTING.md#5-get-a-doi-from-zenodo-optional).
 - `make mappings`: refresh the RDMkit mapping from upstream.
 - `make clean`: remove `_build/`.
 
 On other systems, `pip install -r requirements.txt` in a virtual environment
-gives you the same versions.
+gives you the same versions. `make PDFs` also needs Chromium or Google Chrome,
+and `beautifulsoup4` and `lxml`.
 
 ## Publish on GitHub Pages
 
@@ -79,6 +85,8 @@ _ext/                   recipe directives, ported from the FAIR Cookbook
 _static/css/fairify.css TDCC-LSH branding (navy #183d76, purple #50267d, yellow #fedb00)
 _static/images/logo/    TDCC-LSH logo, favicon, partner logos
 _bibliography/          BibTeX references (from the FAIR Cookbook)
+scripts/recipe_pdf.py   make PDFs: recipe page -> print HTML -> PDF (headless Chromium)
+scripts/pdf/            print stylesheet for the PDFs
 ```
 
 To add a recipe, put a Markdown file under `content/recipes/` and add it to the

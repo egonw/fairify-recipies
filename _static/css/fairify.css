@@ -245,6 +245,10 @@ figure.fy-mermaid pre.mermaid {
   overflow-x: auto;
 }
 figure.fy-mermaid pre.mermaid svg { max-width: 100% !important; height: auto; }
+/* labels are SVG text (see fairify.js): colour them with the node's classDef
+   `color:` and use the site font instead of fonts that may not be installed */
+pre.mermaid g.node text { fill: currentColor !important; stroke: none !important; }
+pre.mermaid svg text { font-family: var(--pst-font-family-base, sans-serif) !important; }
 figure.fy-mermaid figcaption { font-style: italic; color: var(--fy-muted); margin-top: 0.4rem; }
 
 /* -- footer ---------------------------------------------------------------- */
