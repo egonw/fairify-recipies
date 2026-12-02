@@ -28,7 +28,8 @@ Hankemeier (Leiden University) leads it.
 ## The recipes
 
 The recipes on this site come from
-[The FAIR Cookbook](https://faircookbook.elixir-europe.org/). They are the
+[The FAIR Cookbook](https://faircookbook.elixir-europe.org/)
+{footcite}`RoccaSerra2023FAIRCookbook`. They are the
 recipes written by Egon Willighagen, alone or with co-authors. They cover
 identifiers for chemical structures and datasets, and how to link them in
 Wikidata.
@@ -62,9 +63,10 @@ Linking identifiers between databases:
 ## About this site
 
 This site is a FAIRify-branded copy of part of
-[The FAIR Cookbook](https://faircookbook.elixir-europe.org/), which was
-written in the [FAIRplus](https://fairplus-project.eu/) project and is now
-maintained by ELIXIR. Each recipe keeps its original authors, its FAIR
+[The FAIR Cookbook](https://faircookbook.elixir-europe.org/)
+{footcite}`RoccaSerra2023FAIRCookbook`, which was written in the
+[FAIRplus](https://fairplus-project.eu/) project and is now maintained by
+ELIXIR. Each recipe keeps its original authors, its FAIR
 Cookbook identifier (for example FCB006) and its
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licence. When you
 cite a recipe, please use its FAIR Cookbook identifier, which you can find in
@@ -83,6 +85,11 @@ the recipe overview at the top of each page.
 - Health-RI / Benelux Metabolomics Centre
 - TNO: Digital Health Innovations
 - GO FAIR Foundation
+
+## References
+
+```{footbibliography}
+```
 
 ```{toctree}
 :hidden:
